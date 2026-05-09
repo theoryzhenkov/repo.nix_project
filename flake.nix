@@ -30,6 +30,7 @@
       forEachSystem = f: lib.genAttrs systems (system: f system (self.lib.mkPkgs system));
 
       baseToolNames = [
+        "age"
         "bash"
         "bun"
         "copier"
@@ -39,6 +40,7 @@
         "fd"
         "git"
         "jq"
+        "jujutsu"
         "just"
         "nil"
         "nix"
@@ -48,6 +50,7 @@
         "python"
         "ripgrep"
         "shellcheck"
+        "sops"
         "shfmt"
         "statix"
         "uv"
@@ -74,6 +77,7 @@
         toolsetFor =
           pkgs:
           {
+            age = pkgs.age;
             bash = pkgs.bashInteractive;
             bun = pkgs.bun;
             copier = pkgs.copier;
@@ -83,6 +87,7 @@
             fd = pkgs.fd;
             git = pkgs.git;
             jq = pkgs.jq;
+            jujutsu = pkgs.jujutsu;
             just = pkgs.just;
             nil = pkgs.nil;
             nix = pkgs.nix;
@@ -92,6 +97,7 @@
             python = pkgs.python313;
             ripgrep = pkgs.ripgrep;
             shellcheck = pkgs.shellcheck;
+            sops = pkgs.sops;
             shfmt = pkgs.shfmt;
             statix = pkgs.statix;
             uv = pkgs.uv;

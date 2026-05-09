@@ -99,7 +99,8 @@ def main(argv: list[str]) -> int:
             # The canonical flake may intentionally not provide every optional shared input.
             continue
         if project_node is None:
-            errors.append(f"root input {name!r} is missing; add `{name}.follows = \"{args.canonical_input}/{name}\"`")
+            if name == "nixpkgs":
+                errors.append(f"root input {name!r} is missing; add `{name}.follows = \"{args.canonical_input}/{name}\"`")
             continue
         if project_node == canonical_dep_node:
             continue

@@ -14,6 +14,12 @@
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Rust toolchains from a project's rust-toolchain.toml, so rustup (CI,
+    # release builds) and the nix devshell read one version pin.
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -118,6 +124,13 @@
             name:
             toolset.${name} or (throw "unknown TheoR project tool ${name} for ${pkgs.system}")
           ) names;
+
+        # The Rust toolchain a project's rust-toolchain.toml names, with the
+        # components it lists. Use the same file rustup reads, so local and CI
+        # builds cannot drift:
+        #   theor-project.lib.rustToolchainFromFile pkgs ./rust-toolchain.toml
+        rustToolchainFromFile =
+          pkgs: file: (pkgs.extend inputs.rust-overlay.overlays.default).rust-bin.fromRustupToolchainFile file;
 
         defaultToolNamesFor =
           pkgs:

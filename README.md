@@ -50,3 +50,24 @@ theor-flake-policy .
 The policy allows this repository to be the canonical source. In downstream
 projects it requires shared inputs, especially `nixpkgs`, to follow the
 `theor-project` input or resolve to the same locked node.
+
+## Rust projects
+
+Pin the toolchain once, in `rust-toolchain.toml`, and let both rustup and nix
+read it:
+
+```toml
+# rust-toolchain.toml
+[toolchain]
+channel = "1.94.0"
+components = ["rustfmt", "clippy", "rust-analyzer", "rust-src"]
+```
+
+```nix
+packages = [ (theor-project.lib.rustToolchainFromFile pkgs ./rust-toolchain.toml) ];
+```
+
+rustup picks the file up in CI and release builds; the helper builds the same
+toolchain from `rust-overlay` for the devshell. A channel newer than the
+locked `rust-overlay` fails evaluation; run `nix flake update rust-overlay`
+here and bump consumers.

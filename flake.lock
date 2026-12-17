@@ -145,11 +145,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797541416,
-        "narHash": "sha256-UGtRZCB6il4g9V0DC2rnGwNhYdlrDLD0vupbUCRp8so=",
+        "lastModified": 1797542048,
+        "narHash": "sha256-p46HjfV46jiykpQM0/sbR+p5sUb/7RuXdYApqNRk8fI=",
         "owner": "theoryzhenkov",
         "repo": "SPECial",
-        "rev": "35e487cfb387fcf7e546a0b692477c07133001eb",
+        "rev": "06e6ad0b9052bbdb2870e1a7c6a98039783c7254",
         "type": "github"
       },
       "original": {

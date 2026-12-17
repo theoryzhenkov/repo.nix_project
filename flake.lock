@@ -114,6 +114,7 @@
         "git-hooks-nix": "git-hooks-nix",
         "nixpkgs": "nixpkgs",
         "rust-overlay": "rust-overlay",
+        "special": "special",
         "treefmt-nix": "treefmt-nix"
       }
     },
@@ -134,6 +135,26 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "special": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797541416,
+        "narHash": "sha256-UGtRZCB6il4g9V0DC2rnGwNhYdlrDLD0vupbUCRp8so=",
+        "owner": "theoryzhenkov",
+        "repo": "SPECial",
+        "rev": "35e487cfb387fcf7e546a0b692477c07133001eb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "theoryzhenkov",
+        "repo": "SPECial",
         "type": "github"
       }
     },

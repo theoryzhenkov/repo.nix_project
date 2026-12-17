@@ -20,6 +20,10 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    special = {
+      url = "github:theoryzhenkov/SPECial";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -58,6 +62,7 @@
         "shellcheck"
         "sops"
         "shfmt"
+        "special"
         "statix"
         "uv"
         "yq"
@@ -105,6 +110,7 @@
             shellcheck = pkgs.shellcheck;
             sops = pkgs.sops;
             shfmt = pkgs.shfmt;
+            special = inputs.special.packages.${pkgs.stdenv.hostPlatform.system}.special;
             statix = pkgs.statix;
             uv = pkgs.uv;
             yq = pkgs.yq;
